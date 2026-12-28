@@ -1,6 +1,13 @@
 Changelog
 =========
 
+v1.3 (2026-12-28)
+-----------------
+
+* Add token_pattern parameter to EntryPredictor by @trim21 in #154
+* Fix PredictPayees producing numpy.str_ payees that Fava can't serialize, fixes #159 by @tarioch in #160
+
+
 v1.2 (2025-10-17)
 -----------------
 
