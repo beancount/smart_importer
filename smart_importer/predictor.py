@@ -284,7 +284,9 @@ class EntryPredictor:
                 ]
                 logger.debug("Apply predictions without pipeline")
             elif self.pipeline:
-                predictions = self.pipeline.predict(transactions)
+                # tolist() turns numpy scalars (numpy.str_) into Python
+                # objects, which other libraries (e.g. Fava) can serialize.
+                predictions = self.pipeline.predict(transactions).tolist()
                 transactions = [
                     self.apply_prediction(entry, prediction)
                     for entry, prediction in zip(transactions, predictions)
