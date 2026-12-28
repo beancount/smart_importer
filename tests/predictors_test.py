@@ -237,6 +237,27 @@ def test_payee_predictions() -> None:
     assert predicted_payees == PAYEE_PREDICTIONS
 
 
+def test_payee_predictions_are_plain_strings() -> None:
+    """
+    Verifies that predicted payees are plain `str` objects and not numpy
+    scalars, which JSON encoders such as the one of Fava reject.
+    """
+    transactions = PredictPayees().hook(
+        create_dummy_imports(TEST_DATA), TRAINING_DATA
+    )[0][1]
+    payees = [
+        transaction.payee
+        for transaction in transactions
+        if isinstance(transaction, Transaction) and transaction.payee
+    ]
+    assert payees
+    # An exact type check is needed, numpy.str_ is an instance of str.
+    assert all(
+        type(payee) is str  # pylint: disable=unidiomatic-typecheck
+        for payee in payees
+    )
+
+
 def test_account_predictions() -> None:
     """
     Verifies that the decorator adds predicted postings.
